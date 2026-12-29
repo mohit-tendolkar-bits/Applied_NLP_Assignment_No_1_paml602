@@ -1,0 +1,4 @@
+word,TweetTokenizer,WordPiece,GPT-2 BPE
+delayyyyed,delayyyyed,"['delay', '##y', '##y', '##yed']","['delay', 'yy', 'y', 'ed']"
+#UnitedFail,#unitedfail,"['#', 'united', '##fa', '##il']","['#', 'United', 'Fail']"
+rebooked,rebooked,"['re', '##book', '##ed']","['re', 'book', 'ed']"

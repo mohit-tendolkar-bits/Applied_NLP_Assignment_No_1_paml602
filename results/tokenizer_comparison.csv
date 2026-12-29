@@ -1,0 +1,4 @@
+Tokenizer,Vocabulary size,Average tokens/tweet
+Word-level (NLTK TweetTokenizer),11651,20.237619535519126
+WordPiece (bert-base-uncased),30522,25.07974726775956
+Byte-level BPE (gpt2),50257,24.761697404371585

@@ -1,0 +1,94 @@
+{
+  "delay": [
+    [
+      "hour",
+      0.6692480467180756
+    ],
+    [
+      "delayed",
+      0.5832837905064333
+    ],
+    [
+      "mechanical",
+      0.5770396395856463
+    ],
+    [
+      "flight",
+      0.5639162111963548
+    ],
+    [
+      "hr",
+      0.5628435533965396
+    ]
+  ],
+  "luggage": [
+    [
+      "bag",
+      0.692267858429803
+    ],
+    [
+      "lost",
+      0.6622633967378164
+    ],
+    [
+      "baggage",
+      0.6317844255323214
+    ],
+    [
+      "delivered",
+      0.5531474877480764
+    ],
+    [
+      "handler",
+      0.546589707772745
+    ]
+  ],
+  "cancelled": [
+    [
+      "flightled",
+      0.9414234545467441
+    ],
+    [
+      "flighted",
+      0.8580574104645933
+    ],
+    [
+      "rebook",
+      0.7585631201285667
+    ],
+    [
+      "flight",
+      0.7491523143171839
+    ],
+    [
+      "tomorrow",
+      0.7075708728085623
+    ]
+  ],
+  "analogy": {
+    "expression": "delay - late + bag",
+    "results": [
+      [
+        "luggage",
+        0.735771090899213
+      ],
+      [
+        "check",
+        0.6869544203898993
+      ],
+      [
+        "handler",
+        0.6671300468943068
+      ],
+      [
+        "baggage",
+        0.6183369116260544
+      ],
+      [
+        "lost",
+        0.6160799141891655
+      ]
+    ]
+  },
+  "limitation": "A static vector gives one representation for all senses of a word; it cannot use surrounding context to distinguish flight delay, baggage delay or delayed payment."
+}

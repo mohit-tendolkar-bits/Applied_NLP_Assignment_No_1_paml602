@@ -1,0 +1,167 @@
+Applied NLP (PCAM* ZG514) – Assignment 1
+Overview
+To build a text pre-processing and representation pipeline for noisy customer tweets and use it for sentiment classification and semantic search.
+Item
+Details
+Course
+Applied NLP (PCAM* ZG514)
+Component
+EC-2, Assignment 1
+Modules covered
+M1 Introduction to NLP, M2 Modern Text Pre-processing, M3 Word Representation and Embeddings
+Learning outcomes
+LO1, LO2
+Marks
+20
+Mode
+Individual, online submission on Taxila
+Submission Deadline
+05th January
+Problem statement
+An airline's customer experience team receives thousands of tweets every day. The tweets are short and informal. They contain @mentions, hashtags, URLs, emojis, slang, misspellings and elongated words such as "sooooo late".
+The team wants an NLP system that can:
+Clean and tokenize this noisy text reliably.
+Turn each tweet into a numerical representation that captures its meaning.
+Classify each tweet as positive, neutral or negative.
+Retrieve past tweets that are similar to a new complaint, so agents can reuse earlier resolutions.
+You are the NLP engineer. Build and compare pipelines for these steps, and recommend the best option to the team with evidence.
+Objectives
+By completing this assignment, students will be able to:
+Formulate a real-world text problem as structured NLP tasks with suitable evaluation metrics (M1, LO1).
+Design a pre-processing pipeline for informal, social media text and justify each step (M2, LO1).
+Compare word-level and subword tokenizers and explain their effect on vocabulary size and unknown words (M2, LO1).
+Build sparse (BoW, TF-IDF), static dense (Word2Vec / GloVe) and contextual sentence representations of text (M3, LO2).
+Use these representations for sentiment classification and embedding-based semantic search, and compare them with evidence (M3, LO2).
+Dataset
+Use the Twitter US Airline Sentiment dataset: 14,640 tweets about six US airlines from February 2015, each labelled positive, neutral or negative. It is free under a CC BY-NC-SA 4.0 licence.
+Item
+Details
+Source
+Kaggle: crowdflower/twitter-airline-sentiment (also on Hugging Face)
+File
+Tweets.csv
+Size
+14,640 rows, 15 columns
+Columns to use
+text (input), airline_sentiment (label), negativereason (for analysis), airline
+Class balance
+Imbalanced: about 9,178 negative, 3,099 neutral, 2,363 positive
+The classes are imbalanced, so report macro-F1 along with accuracy.
+Tasks and expectations
+The assignment has four parts. Complete them in order, because each part uses the output of the previous one.
+Part A: Problem formulation (M1) – 2 mark
+Frame the business need as NLP tasks. Name the task type for sentiment detection and for finding similar complaints, and state the input and output of each.
+Choose evaluation metrics for each task and justify them, keeping the class imbalance in mind.
+Explore the data briefly: class distribution, tweet length, and five examples of noisy text you will need to handle.
+Part B: Pre-processing and tokenization (M2) – 6 marks
+Build a reusable preprocess(text) function that handles at least:
+lower-casing and Unicode normalisation
+@mentions, URLs and hashtags (decide whether to remove, replace with a placeholder such as <USER> / <URL>, or split)
+emojis and emoticons (remove, or convert to words using the emoji library)
+elongated words ("sooooo" → "soo") and common slang or contractions
+stop-word removal and lemmatization (spaCy or NLTK), as optional steps you can switch on or off
+Show 10 raw tweets next to their cleaned versions in a table.
+Compare three tokenizers on the cleaned training set:
+word-level (NLTK TweetTokenizer or spaCy)
+WordPiece (bert-base-uncased)
+Byte-level BPE (gpt2)
+For each tokenizer, report the vocabulary size, the average number of tokens per tweet, and how it tokenizes five rare or misspelled words (for example "delayyyyed", "#UnitedFail", "rebooked"). Explain which handles unseen words best and why.
+Expectation: Justify every pre-processing choice. For example, removing "not" as a stop word can flip a tweet's sentiment.
+Part C: Text representations and classification (M3) – 8 marks
+Build the following representations from the cleaned text:
+#
+Representation
+Tool
+R1
+Bag of Words
+scikit-learn CountVectorizer
+R2
+TF-IDF (unigrams + bigrams)
+scikit-learn TfidfVectorizer
+R3
+Static embeddings: average of word vectors per tweet
+Pre-trained GloVe Twitter (glove-twitter-100 via gensim), or Word2Vec trained on the training set
+R4
+Contextual sentence embeddings
+sentence-transformers all-MiniLM-L6-v2
+Train the same classifier (logistic regression with class_weight="balanced") on each representation.
+Report accuracy, macro-F1 and a confusion matrix on the test set, and summarise the results in a comparison table.
+Run one ablation: compare R2 with and without stop-word removal and explain the difference.
+Show three test tweets that R1 or R2 misclassifies but R4 classifies correctly. Explain why, referring to sparse vs dense and static vs contextual representations.
+Part D: Semantic similarity and search (M3) – 4 marks
+Using R2 and R4, build a simple search function: given a new complaint, return the five most similar training tweets by cosine similarity.
+Test it with these three queries and compare the results of R2 and R4:
+"my flight got cancelled and nobody helped me"
+"lost my bags again"
+"crew was amazing, thank you"
+Using GloVe (R3), show the five nearest neighbours of "delay", "luggage" and "cancelled", and test one analogy. Explain one limitation of static embeddings that you observe, for example a single vector for a word with several meanings
+Expectation: Show that R4 finds tweets with the same meaning even when they use different words, and explain why.
+Deliverables and expected outcomes
+Submit three items as a single ZIP file named <BITS_ID>_ANLP_A1.zip:
+#
+Deliverable
+Contents
+1
+Jupyter notebook (.ipynb)
+Runs top to bottom without errors; all outputs visible; sections labelled Part A–D; code commented
+2
+Report (PDF, max 6 pages)
+Problem formulation, pre-processing choices with justification, tokenizer comparison table, representation comparison table, confusion matrices, search results, analysis of errors and limitations, final recommendation
+3
+README (.txt or .md)
+Python version, libraries and versions, steps to run the notebook
+Expected outcomes
+A working pre-processing pipeline for noisy social media text, with each step justified.
+An evidence-based comparison of word-level and subword tokenizers.
+A comparison table showing how BoW, TF-IDF, static and contextual embeddings perform on the same classifier. Contextual sentence embeddings are expected to do best, especially on macro-F1.
+A semantic search demo that retrieves similar complaints by meaning, not only by shared words.
+A short recommendation (150–200 words) to the airline team on which pipeline to deploy, weighing accuracy against cost and speed.
+Evaluation rubric (20 marks)
+Part
+Criterion
+Full marks
+Partial marks
+Marks
+A
+Problem formulation and EDA
+Tasks, inputs/outputs and metrics clearly defined; imbalance noted; noisy examples shown
+Tasks named but metrics or EDA missing
+2
+B
+Pre-processing pipeline
+Handles all listed noise types; each step justified; before/after table
+Pipeline works but some noise types missed or not justified
+3
+B
+Tokenizer comparison
+All three tokenizers compared on vocabulary size, tokens per tweet and rare words, with clear explanation
+Comparison done but explanation weak
+3
+C
+Representations and classifier
+All four representations built and trained correctly with the same classifier
+Two or three representations built
+4
+C
+Results and analysis
+Comparison table, confusion matrices, ablation and misclassification analysis that link results to sparse/dense and static/contextual ideas
+Results shown with little analysis
+4
+D
+Semantic search and embedding analysis
+Search works for both R2 and R4; difference explained; neighbours, analogy and a limitation of static embeddings discussed
+Search works but analysis is shallow
+4
+
+Total
+
+
+20
+Up to 5 marks will be deducted if the notebook does not run, or outputs are missing, 
+Submission guidelines and academic integrity
+Submit only through the eLearn portal, before the deadline announced there. Email submissions will not be accepted.
+This is an individual assignment. Discussing ideas is allowed, but code and report must be your own.
+Similarity between submissions will be checked. Copied work gets zero marks for all students involved.
+You may use AI assistants for help with code syntax. If you do, mention this in the README. You must be able to explain every part of your submission.
+Cite any external code, tutorials or pre-trained models you use.
+Use only the dataset given. 

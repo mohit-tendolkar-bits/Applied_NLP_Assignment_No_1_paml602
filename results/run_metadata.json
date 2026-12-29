@@ -1,0 +1,40 @@
+{
+  "python": "3.14.7",
+  "dataset_rows": 14640,
+  "train_rows": 11712,
+  "test_rows": 2928,
+  "comparison": [
+    {
+      "Representation": "R1 BoW",
+      "Accuracy": 0.7534153005464481,
+      "Macro-F1": 0.7060385651205282
+    },
+    {
+      "Representation": "R2 TF-IDF",
+      "Accuracy": 0.782103825136612,
+      "Macro-F1": 0.7351483249009364
+    },
+    {
+      "Representation": "R3 Static PPMI-SVD average",
+      "Accuracy": 0.73224043715847,
+      "Macro-F1": 0.681511330802111
+    },
+    {
+      "Representation": "R4 all-MiniLM-L6-v2",
+      "Accuracy": 0.7653688524590164,
+      "Macro-F1": 0.7282954287845294
+    }
+  ],
+  "ablation": [
+    {
+      "Configuration": "Stop words removed (negation protected)",
+      "Accuracy": 0.782103825136612,
+      "Macro-F1": 0.7351483249009364
+    },
+    {
+      "Configuration": "Stop words retained",
+      "Accuracy": 0.7920081967213115,
+      "Macro-F1": 0.7442759999354643
+    }
+  ]
+}

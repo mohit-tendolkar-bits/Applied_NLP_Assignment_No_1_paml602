@@ -1,0 +1,143 @@
+[
+  {
+    "query": "my flight got cancelled and nobody helped me",
+    "tfidf": [
+      {
+        "tweet": "@USAirways my flight got Cancelled Flightled to Charlotte. Been on hold for an hour, pls pick up!",
+        "score": 0.43885354837810064
+      },
+      {
+        "tweet": "@SouthwestAir Deborah helped me\ud83d\udc81",
+        "score": 0.42808459372992386
+      },
+      {
+        "tweet": "@AmericanAir my flight got Cancelled Flightled from GRK to DFW, then to LEX for tomorrow and I need it rebooked.",
+        "score": 0.3964076043114986
+      },
+      {
+        "tweet": "@USAirways question, friend flight got Cancelled Flightled. How can he book be flight? Leaving CHS to Philly to Germany",
+        "score": 0.35681365514153807
+      },
+      {
+        "tweet": "@AmericanAir thanks for telling me my flight got Cancelled Flightled when it wasn't. Now I have a missing luggage because of you. Thanks fam!",
+        "score": 0.32857596366095215
+      }
+    ],
+    "sbert": [
+      {
+        "tweet": "@AmericanAir I need to know what to do? My flight has been Cancelled Flightled and I can't speak to anyone. Help!",
+        "score": 0.7032421827316284
+      },
+      {
+        "tweet": "@AmericanAir first flight is Cancelled Flightled. Been on hold for 4 hours. Need information and getting none. Help?",
+        "score": 0.6971273422241211
+      },
+      {
+        "tweet": "@USAirways My last flight was Cancelled Flightled and I'm very disappointed.",
+        "score": 0.6930311918258667
+      },
+      {
+        "tweet": "@SouthwestAir Hi I just got a message that part of my flights is Cancelled Flightled. I can't rebook online and nobody answers my phone call. Help me",
+        "score": 0.6929957866668701
+      },
+      {
+        "tweet": "@AmericanAir not sure why I would bother when the agent at the airport didnt help &amp; nobody on phone would. Ticket Cancelled Flightled for no reason.",
+        "score": 0.6922800540924072
+      }
+    ]
+  },
+  {
+    "query": "lost my bags again",
+    "tfidf": [
+      {
+        "tweet": "@VirginAmerica everything was fine until you lost my bag",
+        "score": 0.4565939396439651
+      },
+      {
+        "tweet": "@united now you've lost my bags too.  At least nobody has done anything to help out.  This is absurd.",
+        "score": 0.44381185309638793
+      },
+      {
+        "tweet": "@united thank you for compensating us for our 4 lost bags. We will fly with you again! #UnitedAirlines",
+        "score": 0.4414634220144241
+      },
+      {
+        "tweet": "@USAirways @USAirwaysCenter My lost bag lands in Hartford at 639p tonight. Will it be delivered to Danbury CT tonight?",
+        "score": 0.422851627664404
+      },
+      {
+        "tweet": "@united you have now lost my bag. Never ever flying United again #joke",
+        "score": 0.41631290119118325
+      }
+    ],
+    "sbert": [
+      {
+        "tweet": "@united My bag is lost and I can't get ahold of anyone that can help",
+        "score": 0.7828878164291382
+      },
+      {
+        "tweet": "@VirginAmerica everything was fine until you lost my bag",
+        "score": 0.726365327835083
+      },
+      {
+        "tweet": "@united now you've lost my bags too.  At least nobody has done anything to help out.  This is absurd.",
+        "score": 0.7247534394264221
+      },
+      {
+        "tweet": "@united I need help with a missing bag.",
+        "score": 0.7042101621627808
+      },
+      {
+        "tweet": "@AmericanAir WHERE IS MY BAG?!?!?!",
+        "score": 0.6798099279403687
+      }
+    ]
+  },
+  {
+    "query": "crew was amazing, thank you",
+    "tfidf": [
+      {
+        "tweet": "@JetBlue they were amazing and thank you!",
+        "score": 0.7683543554272453
+      },
+      {
+        "tweet": "@united your agents (and service) on my weekend trip have been AMAZING!!! Thank you!!",
+        "score": 0.620376949252243
+      },
+      {
+        "tweet": "@USAirways Melinda in reservations in greensboro nc is an absolute jewel thank her for me she's amazing!!!",
+        "score": 0.29363389472050616
+      },
+      {
+        "tweet": "@united it's amazing really.",
+        "score": 0.25434894424136345
+      },
+      {
+        "tweet": "@USAirways knows customer service!! Thank you for starting our 2 week vacay on an amazing note! Thank you sarita!!!",
+        "score": 0.22976633955695513
+      }
+    ],
+    "sbert": [
+      {
+        "tweet": "@SouthwestAir thanks for an awesome flight and connection! We were delayed but your staff and crew were purely amazing!",
+        "score": 0.5957763195037842
+      },
+      {
+        "tweet": "@united thanks for the epic service on 863- always a pleasure- outstanding crew http://t.co/trqlpeinzW",
+        "score": 0.5841072201728821
+      },
+      {
+        "tweet": "@AmericanAir thanks! Flight 2160 today. Great crew!",
+        "score": 0.5831595063209534
+      },
+      {
+        "tweet": "@usairways great crew for flight 504 PHX to YVR tonight! Friendly, efficient. Awesome job.",
+        "score": 0.5668590068817139
+      },
+      {
+        "tweet": "@JetBlue OH YEAH!!! great flight down to Mexico with a wonderful crew!! Thank you!!",
+        "score": 0.5661545395851135
+      }
+    ]
+  }
+]
